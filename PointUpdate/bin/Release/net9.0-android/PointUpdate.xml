@@ -1,0 +1,196 @@
+<?xml version="1.0"?>
+<doc>
+    <assembly>
+        <name>PointUpdate</name>
+    </assembly>
+    <members>
+        <member name="T:PointUpdate.ViewModels.HistoryViewModel">
+            <inheritdoc/>
+        </member>
+        <member name="P:PointUpdate.ViewModels.HistoryViewModel.GroupedHistoryEntries">
+            <inheritdoc cref="F:PointUpdate.ViewModels.HistoryViewModel.groupedHistoryEntries"/>
+        </member>
+        <member name="P:PointUpdate.ViewModels.HistoryViewModel.TotalPointsSummary">
+            <inheritdoc cref="F:PointUpdate.ViewModels.HistoryViewModel.totalPointsSummary"/>
+        </member>
+        <member name="P:PointUpdate.ViewModels.HistoryViewModel.CurrentRangeText">
+            <inheritdoc cref="F:PointUpdate.ViewModels.HistoryViewModel.currentRangeText"/>
+        </member>
+        <member name="P:PointUpdate.ViewModels.HistoryViewModel.IsEmpty">
+            <inheritdoc cref="F:PointUpdate.ViewModels.HistoryViewModel.isEmpty"/>
+        </member>
+        <member name="P:PointUpdate.ViewModels.HistoryViewModel.IsBusy">
+            <inheritdoc cref="F:PointUpdate.ViewModels.HistoryViewModel.isBusy"/>
+        </member>
+        <member name="T:PointUpdate.ViewModels.PointUpdateViewModel">
+            <inheritdoc/>
+            <inheritdoc/>
+            <inheritdoc/>
+            <inheritdoc/>
+            <inheritdoc/>
+        </member>
+        <member name="P:PointUpdate.ViewModels.PointUpdateViewModel.FilteredContacts">
+            <inheritdoc cref="F:PointUpdate.ViewModels.PointUpdateViewModel.filteredContacts"/>
+        </member>
+        <member name="P:PointUpdate.ViewModels.PointUpdateViewModel.SearchText">
+            <inheritdoc cref="F:PointUpdate.ViewModels.PointUpdateViewModel.searchText"/>
+        </member>
+        <member name="P:PointUpdate.ViewModels.PointUpdateViewModel.SelectedContactName">
+            <inheritdoc cref="F:PointUpdate.ViewModels.PointUpdateViewModel.selectedContactName"/>
+        </member>
+        <member name="P:PointUpdate.ViewModels.PointUpdateViewModel.SelectedContactPoints">
+            <inheritdoc cref="F:PointUpdate.ViewModels.PointUpdateViewModel.selectedContactPoints"/>
+        </member>
+        <member name="P:PointUpdate.ViewModels.PointUpdateViewModel.InputPoints">
+            <inheritdoc cref="F:PointUpdate.ViewModels.PointUpdateViewModel.inputPoints"/>
+        </member>
+        <member name="P:PointUpdate.ViewModels.PointUpdateViewModel.IsContactSelected">
+            <inheritdoc cref="F:PointUpdate.ViewModels.PointUpdateViewModel.isContactSelected"/>
+        </member>
+        <member name="P:PointUpdate.ViewModels.PointUpdateViewModel.IsDeductPointsSelected">
+            <inheritdoc cref="F:PointUpdate.ViewModels.PointUpdateViewModel.isDeductPointsSelected"/>
+        </member>
+        <member name="P:PointUpdate.ViewModels.PointUpdateViewModel.IsSync">
+            <inheritdoc cref="F:PointUpdate.ViewModels.PointUpdateViewModel.isSync"/>
+        </member>
+        <member name="P:PointUpdate.ViewModels.PointUpdateViewModel.SelectedContact">
+            <inheritdoc cref="F:PointUpdate.ViewModels.PointUpdateViewModel.selectedContact"/>
+        </member>
+        <member name="M:PointUpdate.ViewModels.PointUpdateViewModel.OnSearchTextChanged(System.String)">
+            <summary>Executes the logic for when <see cref="P:PointUpdate.ViewModels.PointUpdateViewModel.SearchText"/> just changed.</summary>
+            <param name="value">The new property value that was set.</param>
+            <remarks>This method is invoked right after the value of <see cref="P:PointUpdate.ViewModels.PointUpdateViewModel.SearchText"/> is changed.</remarks>
+        </member>
+        <member name="M:PointUpdate.ViewModels.PointUpdateViewModel.OnSelectedContactChanged(PointUpdate.Models.PointTable)">
+            <summary>Executes the logic for when <see cref="P:PointUpdate.ViewModels.PointUpdateViewModel.SelectedContact"/> just changed.</summary>
+            <param name="value">The new property value that was set.</param>
+            <remarks>This method is invoked right after the value of <see cref="P:PointUpdate.ViewModels.PointUpdateViewModel.SelectedContact"/> is changed.</remarks>
+        </member>
+        <member name="F:PointUpdate.ViewModels.PointUpdateViewModel.syncAllContactsCommand">
+            <summary>The backing field for <see cref="P:PointUpdate.ViewModels.PointUpdateViewModel.SyncAllContactsCommand"/>.</summary>
+        </member>
+        <member name="P:PointUpdate.ViewModels.PointUpdateViewModel.SyncAllContactsCommand">
+            <summary>Gets an <see cref="T:CommunityToolkit.Mvvm.Input.IAsyncRelayCommand"/> instance wrapping <see cref="M:PointUpdate.ViewModels.PointUpdateViewModel.SyncAllContacts"/>.</summary>
+        </member>
+        <member name="F:PointUpdate.ViewModels.PointUpdateViewModel.submitPointsCommand">
+            <summary>The backing field for <see cref="P:PointUpdate.ViewModels.PointUpdateViewModel.SubmitPointsCommand"/>.</summary>
+        </member>
+        <member name="P:PointUpdate.ViewModels.PointUpdateViewModel.SubmitPointsCommand">
+            <summary>Gets an <see cref="T:CommunityToolkit.Mvvm.Input.IAsyncRelayCommand"/> instance wrapping <see cref="M:PointUpdate.ViewModels.PointUpdateViewModel.SubmitPoints"/>.</summary>
+        </member>
+        <member name="F:PointUpdate.ViewModels.PointUpdateViewModel.reducePointsCommand">
+            <summary>The backing field for <see cref="P:PointUpdate.ViewModels.PointUpdateViewModel.ReducePointsCommand"/>.</summary>
+        </member>
+        <member name="P:PointUpdate.ViewModels.PointUpdateViewModel.ReducePointsCommand">
+            <summary>Gets an <see cref="T:CommunityToolkit.Mvvm.Input.IAsyncRelayCommand"/> instance wrapping <see cref="M:PointUpdate.ViewModels.PointUpdateViewModel.ReducePoints"/>.</summary>
+        </member>
+        <member name="F:PointUpdate.ViewModels.PointUpdateViewModel.quickDeductCommand">
+            <summary>The backing field for <see cref="P:PointUpdate.ViewModels.PointUpdateViewModel.QuickDeductCommand"/>.</summary>
+        </member>
+        <member name="P:PointUpdate.ViewModels.PointUpdateViewModel.QuickDeductCommand">
+            <summary>Gets an <see cref="T:CommunityToolkit.Mvvm.Input.IAsyncRelayCommand`1"/> instance wrapping <see cref="M:PointUpdate.ViewModels.PointUpdateViewModel.QuickDeduct(System.Object)"/>.</summary>
+        </member>
+        <member name="T:PointUpdate.Resource">
+            <summary>
+            Android Resource Designer class.
+            Exposes the Android Resource designer assembly into the project Namespace.
+            </summary>
+        </member>
+        <member name="T:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangingArgs">
+            <summary>
+            A helper type providing cached, reusable <see cref="T:System.ComponentModel.PropertyChangingEventArgs"/> instances
+            for all properties generated with <see cref="T:CommunityToolkit.Mvvm.ComponentModel.ObservablePropertyAttribute"/>.
+            </summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangingArgs.GroupedHistoryEntries">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangingEventArgs"/> instance for all "GroupedHistoryEntries" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangingArgs.TotalPointsSummary">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangingEventArgs"/> instance for all "TotalPointsSummary" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangingArgs.CurrentRangeText">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangingEventArgs"/> instance for all "CurrentRangeText" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangingArgs.IsEmpty">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangingEventArgs"/> instance for all "IsEmpty" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangingArgs.IsBusy">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangingEventArgs"/> instance for all "IsBusy" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangingArgs.FilteredContacts">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangingEventArgs"/> instance for all "FilteredContacts" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangingArgs.SearchText">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangingEventArgs"/> instance for all "SearchText" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangingArgs.SelectedContactName">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangingEventArgs"/> instance for all "SelectedContactName" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangingArgs.SelectedContactPoints">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangingEventArgs"/> instance for all "SelectedContactPoints" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangingArgs.InputPoints">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangingEventArgs"/> instance for all "InputPoints" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangingArgs.IsContactSelected">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangingEventArgs"/> instance for all "IsContactSelected" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangingArgs.IsDeductPointsSelected">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangingEventArgs"/> instance for all "IsDeductPointsSelected" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangingArgs.IsSync">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangingEventArgs"/> instance for all "IsSync" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangingArgs.SelectedContact">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangingEventArgs"/> instance for all "SelectedContact" generated properties.</summary>
+        </member>
+        <member name="T:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangedArgs">
+            <summary>
+            A helper type providing cached, reusable <see cref="T:System.ComponentModel.PropertyChangedEventArgs"/> instances
+            for all properties generated with <see cref="T:CommunityToolkit.Mvvm.ComponentModel.ObservablePropertyAttribute"/>.
+            </summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangedArgs.GroupedHistoryEntries">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangedEventArgs"/> instance for all "GroupedHistoryEntries" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangedArgs.TotalPointsSummary">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangedEventArgs"/> instance for all "TotalPointsSummary" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangedArgs.CurrentRangeText">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangedEventArgs"/> instance for all "CurrentRangeText" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangedArgs.IsEmpty">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangedEventArgs"/> instance for all "IsEmpty" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangedArgs.IsBusy">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangedEventArgs"/> instance for all "IsBusy" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangedArgs.FilteredContacts">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangedEventArgs"/> instance for all "FilteredContacts" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangedArgs.SearchText">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangedEventArgs"/> instance for all "SearchText" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangedArgs.SelectedContactName">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangedEventArgs"/> instance for all "SelectedContactName" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangedArgs.SelectedContactPoints">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangedEventArgs"/> instance for all "SelectedContactPoints" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangedArgs.InputPoints">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangedEventArgs"/> instance for all "InputPoints" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangedArgs.IsContactSelected">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangedEventArgs"/> instance for all "IsContactSelected" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangedArgs.IsDeductPointsSelected">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangedEventArgs"/> instance for all "IsDeductPointsSelected" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangedArgs.IsSync">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangedEventArgs"/> instance for all "IsSync" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangedArgs.SelectedContact">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangedEventArgs"/> instance for all "SelectedContact" generated properties.</summary>
+        </member>
+    </members>
+</doc>

@@ -1,0 +1,267 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="PointUpdate.Views.PointUpdatePage"
+             xmlns:local="clr-namespace:PointUpdate.ViewModels"
+             Title="Sindhu Beauty Parlor"
+             BackgroundColor="#FCE8E8">
+
+    <ContentPage.BindingContext>
+        <local:PointUpdateViewModel />
+    </ContentPage.BindingContext>
+
+    <ContentPage.Resources>
+        <ResourceDictionary>
+            <local:InverseBooleanConverter x:Key="InverseBooleanConverter" />
+        </ResourceDictionary>
+    </ContentPage.Resources>
+
+    <Grid RowSpacing="0">
+
+        <!-- Soft background -->
+        <BoxView Color="#FDE2E2"
+                 HorizontalOptions="FillAndExpand"
+                 VerticalOptions="FillAndExpand"
+                 Opacity="1" />
+
+        <ActivityIndicator IsRunning="{Binding IsBusy}" 
+                   IsVisible="{Binding IsBusy}" 
+                   Color="#9B4D96"
+                   HorizontalOptions="Center" 
+                   VerticalOptions="Center"
+                   WidthRequest="50"
+                   HeightRequest="50"/>
+
+        <!-- Page Layout with two parts -->
+        <Grid RowDefinitions="Auto, *" Padding="20">
+
+            <!-- Static Mobile Number Entry on Top -->
+            <Border Grid.Row="0"
+                    Stroke="#D8B5D3"
+                    StrokeThickness="2"
+                    Margin="4,10"
+                    Padding="10"
+                    StrokeShape="RoundRectangle 10">
+                <Entry Placeholder="Enter Mobile Number"
+                       MinimumWidthRequest="350"
+                       IsEnabled="{Binding IsBusy, Converter={StaticResource InverseBooleanConverter}}"
+                       Text="{Binding SearchText, Mode=TwoWay}"
+                       Keyboard="Text"
+                       FontSize="16"
+                       BackgroundColor="White"
+                       PlaceholderColor="#999999"
+                       TextColor="#333333" />
+            </Border>
+
+            <!-- Scrollable Content -->
+            <ScrollView Grid.Row="1">
+                <VerticalStackLayout Spacing="20" Padding="0,20">
+
+                    <!-- Contacts List -->
+                    <CollectionView ItemsSource="{Binding FilteredContacts}"
+                                    HeightRequest="530"
+                                    SelectionMode="Single"
+                                    IsVisible="{Binding IsContactSelected, Converter={StaticResource InverseBooleanConverter}}"
+                                    SelectedItem="{Binding SelectedContact, Mode=TwoWay}">
+                        <CollectionView.ItemTemplate>
+                            <DataTemplate>
+                                <Border Stroke="#D8B5D3"
+                                        StrokeThickness="2"
+                                        Margin="4"
+                                        Padding="10"
+                                        StrokeShape="RoundRectangle 10">
+                                    <VerticalStackLayout>
+                                        <Label Text="{Binding ContactNumber}" FontSize="16" FontAttributes="Bold" TextColor="#5B2A86" />
+                                        <Label Text="{Binding Name}" FontSize="14" TextColor="#9B4D96" />
+                                    </VerticalStackLayout>
+                                </Border>
+                            </DataTemplate>
+                        </CollectionView.ItemTemplate>
+                    </CollectionView>
+
+                    <!-- Selected Contact Name -->
+                    <Label Text="{Binding SelectedContactName}"
+                           FontSize="24"
+                           FontAttributes="Bold"
+                           HorizontalOptions="Center"
+                           TextColor="#5B2A86" />
+
+                    <!-- Points Section inside Border -->
+                    <Border IsVisible="{Binding IsContactSelected}"
+                            Stroke="#D8B5D3"
+                            StrokeThickness="2"
+                            Margin="4"
+                            Padding="10"
+                            StrokeShape="RoundRectangle 10">
+                        <VerticalStackLayout Spacing="10" HorizontalOptions="Center">
+                            <Label Text="{Binding SelectedContactPoints}" FontSize="18" HorizontalOptions="Center" TextColor="#9B4D96" />
+
+                            <VerticalStackLayout Spacing="10" HorizontalOptions="Center">
+                                <!-- Entry field on its own row -->
+                                <Border Stroke="#D8B5D3"
+                                    StrokeThickness="2"
+                                    Margin="4"
+                                    Padding="10"
+                                    StrokeShape="RoundRectangle 10">
+                                    <Entry Placeholder="Enter Points"
+                                        WidthRequest="200"
+                                        Text="{Binding InputPoints, Mode=TwoWay}"
+                                        Keyboard="Numeric"
+                                        BackgroundColor="White"
+                                        TextColor="#333333" />
+                                </Border>
+
+                                <!-- Two buttons side by side below -->
+                                <HorizontalStackLayout Spacing="10" HorizontalOptions="Center">
+                                    <Button Text="Add Points"
+                                        Command="{Binding SubmitPointsCommand}"
+                                        BackgroundColor="#9B4D96"
+                                        TextColor="White"
+                                        CornerRadius="8"
+                                        Padding="10,5"
+                                        WidthRequest="120" />
+
+                                    <Button Text="Reduce Points"
+                                        Command="{Binding ReducePointsCommand}"
+                                        BackgroundColor="#E57373"
+                                        TextColor="White"
+                                        CornerRadius="8"
+                                        Padding="10,5"
+                                        WidthRequest="120" />
+                                </HorizontalStackLayout>
+                            </VerticalStackLayout>
+
+                        </VerticalStackLayout>
+                    </Border>
+                    <Border IsVisible="{Binding IsDeductPointsSelected}"
+                        Stroke="#D8B5D3"
+                        StrokeThickness="2"
+                        Margin="4"
+                        Padding="10"
+                        StrokeShape="RoundRectangle 10">
+                        <VerticalStackLayout Spacing="10" HorizontalOptions="Center">
+                            <!-- Quick-select reduction buttons -->
+                            <Label Text="Quick Deduct:" 
+                               FontSize="16" 
+                               FontAttributes="Bold" 
+                               TextColor="#5B2A86"
+                               HorizontalOptions="Center" />
+
+                            <ScrollView Orientation="Horizontal"
+            HorizontalOptions="FillAndExpand">
+                                <HorizontalStackLayout Spacing="10" Padding="10,0" HorizontalOptions="Center">
+                                    <Button Text="-10"
+                Command="{Binding QuickDeductCommand}"
+                CommandParameter="10"
+                BackgroundColor="#FFCDD2"
+                TextColor="#B71C1C"
+                CornerRadius="8"
+                WidthRequest="70" />
+
+                                    <Button Text="-20"
+                Command="{Binding QuickDeductCommand}"
+                CommandParameter="20"
+                BackgroundColor="#FFCDD2"
+                TextColor="#B71C1C"
+                CornerRadius="8"
+                WidthRequest="70" />
+
+                                    <Button Text="-50"
+                Command="{Binding QuickDeductCommand}"
+                CommandParameter="50"
+                BackgroundColor="#FFCDD2"
+                TextColor="#B71C1C"
+                CornerRadius="8"
+                WidthRequest="70" />
+
+                                    <Button Text="-100"
+                Command="{Binding QuickDeductCommand}"
+                CommandParameter="100"
+                BackgroundColor="#FFCDD2"
+                TextColor="#B71C1C"
+                CornerRadius="8"
+                WidthRequest="70" />
+
+                                    <Button Text="-200"
+                Command="{Binding QuickDeductCommand}"
+                CommandParameter="200"
+                BackgroundColor="#FFCDD2"
+                TextColor="#B71C1C"
+                CornerRadius="8"
+                WidthRequest="70" />
+
+                                    <Button Text="-500"
+                Command="{Binding QuickDeductCommand}"
+                CommandParameter="500"
+                BackgroundColor="#FFCDD2"
+                TextColor="#B71C1C"
+                CornerRadius="8"
+                WidthRequest="70" />
+
+                                    <Button Text="-1000"
+                Command="{Binding QuickDeductCommand}"
+                CommandParameter="1000"
+                BackgroundColor="#FFCDD2"
+                TextColor="#B71C1C"
+                CornerRadius="8"
+                WidthRequest="70" />
+
+                                    <Button Text="-2000"
+                Command="{Binding QuickDeductCommand}"
+                CommandParameter="2000"
+                BackgroundColor="#FFCDD2"
+                TextColor="#B71C1C"
+                CornerRadius="8"
+                WidthRequest="70" />
+
+                                    <Button Text="-3000"
+                Command="{Binding QuickDeductCommand}"
+                CommandParameter="3000"
+                BackgroundColor="#FFCDD2"
+                TextColor="#B71C1C"
+                CornerRadius="8"
+                WidthRequest="70" />
+
+                                    <Button Text="-5000"
+                Command="{Binding QuickDeductCommand}"
+                CommandParameter="5000"
+                BackgroundColor="#FFCDD2"
+                TextColor="#B71C1C"
+                CornerRadius="8"
+                WidthRequest="70" />
+
+                                    <!-- Add more buttons here if needed -->
+                                </HorizontalStackLayout>
+                            </ScrollView>
+
+
+                        </VerticalStackLayout>
+                    </Border>
+
+                </VerticalStackLayout>
+            </ScrollView>
+
+        </Grid>
+
+        <!-- Floating Sync Button -->
+        <AbsoluteLayout IsVisible="{Binding IsSync}">
+            <Button x:Name="FloatingButton"
+                    BackgroundColor="Transparent"
+                    TextColor="White"
+                    CornerRadius="30"
+                    WidthRequest="60"
+                    HeightRequest="60"
+                    Margin="30,30"
+                    FontSize="35"
+                    AbsoluteLayout.LayoutBounds="1,0,AutoSize,AutoSize"
+                    AbsoluteLayout.LayoutFlags="PositionProportional"
+                    Command="{Binding SyncAllContactsCommand}">
+                <Button.ImageSource>
+                    <FontImageSource Glyph="🔄" />
+                </Button.ImageSource>
+            </Button>
+        </AbsoluteLayout>
+
+    </Grid>
+
+</ContentPage>

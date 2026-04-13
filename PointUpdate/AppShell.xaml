@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<Shell
+    x:Class="PointUpdate.AppShell"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:local="clr-namespace:PointUpdate.Views"
+    Shell.FlyoutBehavior="Flyout"
+    Title="PointUpdate">
+
+    <ShellContent
+        Title="Update Points"
+        ContentTemplate="{DataTemplate local:PointUpdatePage}"
+        Route="MainPage" >
+        <ShellContent.Icon>
+            <FontImageSource 
+            Glyph="🎯" 
+            Size="15"
+            Color="Black" />
+        </ShellContent.Icon>
+    </ShellContent>
+
+    <ShellContent
+        Title="Points History"
+        ContentTemplate="{DataTemplate local:HistoryPage}"
+        Route="HistoryPage" >
+        <ShellContent.Icon>
+            <FontImageSource 
+            Glyph="📈" 
+            Size="15"
+            Color="Black" />
+        </ShellContent.Icon>
+    </ShellContent>
+
+
+    <!--<ShellContent
+        Title="Upgrade To New"
+        ContentTemplate="{DataTemplate local:MigrationPage}"
+        Route="MigrationPage" >
+        <ShellContent.Icon>
+            <FontImageSource 
+            Glyph="📈" 
+            Size="15"
+            Color="Black" />
+        </ShellContent.Icon>
+    </ShellContent>--> 
+
+</Shell>

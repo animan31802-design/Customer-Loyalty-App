@@ -1,0 +1,23 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<package xmlns="http://schemas.microsoft.com/packaging/2012/06/nuspec.xsd">
+  <metadata>
+    <id>PointUpdate</id>
+    <version>1.0.0</version>
+    <authors>PointUpdate</authors>
+    <description>Package Description</description>
+    <repository type="git" />
+    <dependencies>
+      <group targetFramework="net9.0-android35.0">
+        <dependency id="CommunityToolkit.Mvvm" version="8.4.0" exclude="Build,Analyzers" />
+        <dependency id="Microsoft.Extensions.Logging.Debug" version="9.0.0" exclude="Build,Analyzers" />
+        <dependency id="Microsoft.Maui.Controls" version="9.0.14" exclude="Build,Analyzers" />
+        <dependency id="sqlite-net-pcl" version="1.9.172" exclude="Build,Analyzers" />
+      </group>
+    </dependencies>
+  </metadata>
+  <files>
+    <file src="D:\Manoj\Users\Manoj\Source\repos\PointUpdate\PointUpdate\bin\Debug\net9.0-android\PointUpdate.runtimeconfig.json" target="lib\net9.0-android35.0\PointUpdate.runtimeconfig.json" />
+    <file src="D:\Manoj\Users\Manoj\Source\repos\PointUpdate\PointUpdate\bin\Debug\net9.0-android\PointUpdate.dll" target="lib\net9.0-android35.0\PointUpdate.dll" />
+    <file src="D:\Manoj\Users\Manoj\Source\repos\PointUpdate\PointUpdate\bin\Debug\net9.0-android\PointUpdate.xml" target="lib\net9.0-android35.0\PointUpdate.xml" />
+  </files>
+</package>

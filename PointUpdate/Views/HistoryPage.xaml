@@ -1,0 +1,132 @@
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="PointUpdate.Views.HistoryPage"
+             Title="History"
+             BackgroundColor="#FFF0F5">
+
+    <Grid Padding="10" RowSpacing="10">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <!-- Navigation -->
+            <RowDefinition Height="*"/>
+            <!-- CollectionView -->
+            <RowDefinition Height="Auto"/>
+            <!-- Summary -->
+        </Grid.RowDefinitions>
+
+        <!-- Navigation -->
+        <Grid Grid.Row="0" ColumnSpacing="10">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="Auto"/>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="Auto"/>
+            </Grid.ColumnDefinitions>
+
+            <Button Grid.Column="0" Text="⬅️" Clicked="OnPreviousClicked"
+                    BackgroundColor="#FADADD" TextColor="#8B008B" CornerRadius="10" WidthRequest="50"/>
+
+            <Picker Grid.Column="1" x:Name="RangePicker" Title="Select Range"
+                    SelectedIndexChanged="OnRangeChanged"
+                    BackgroundColor="#FFE4E1" TextColor="#8B008B"
+                    HorizontalTextAlignment="Center">
+                <Picker.ItemsSource>
+                    <x:Array Type="{x:Type x:String}">
+                        <x:String>Day</x:String>
+                        <x:String>Week</x:String>
+                        <x:String>Month</x:String>
+                        <x:String>Year</x:String>
+                    </x:Array>
+                </Picker.ItemsSource>
+            </Picker>
+
+            <Button Grid.Column="2" Text="➡️" Clicked="OnNextClicked"
+                    BackgroundColor="#FADADD" TextColor="#8B008B" CornerRadius="10" WidthRequest="50"/>
+        </Grid>
+        <!-- Current Range Label -->
+        <Label Grid.Row="1" x:Name="CurrentRangeLabel"
+               FontSize="16"
+               HorizontalOptions="Center"
+               TextColor="#8B008B"
+               Margin="0,10"/>
+        <!-- Collection View -->
+        <CollectionView Grid.Row="2"
+                        ItemsSource="{Binding GroupedHistoryEntries}"
+                        IsGrouped="True">
+            <CollectionView.GroupHeaderTemplate>
+                <DataTemplate>
+                    <Label Text="{Binding GroupTitle}"
+                           FontSize="18"
+                           FontAttributes="Bold"
+                           BackgroundColor="#F8E1F4"
+                           TextColor="#5B2A86"
+                           Padding="10,5"/>
+                </DataTemplate>
+            </CollectionView.GroupHeaderTemplate>
+
+            <CollectionView.ItemTemplate>
+                <DataTemplate>
+                    <Border Stroke="#D8B5D3"
+                            StrokeThickness="2"
+                            Margin="6,4"
+                            Padding="12"
+                            StrokeShape="RoundRectangle 12">
+                        <Border.Triggers>
+                            <DataTrigger TargetType="Border" Binding="{Binding Action}" Value="Add">
+                                <Setter Property="BackgroundColor" Value="#E6FFEA"/>
+                            </DataTrigger>
+                            <DataTrigger TargetType="Border" Binding="{Binding Action}" Value="Deduct">
+                                <Setter Property="BackgroundColor" Value="#FFECEC"/>
+                            </DataTrigger>
+                        </Border.Triggers>
+
+                        <Grid ColumnDefinitions="*,Auto"
+                              RowDefinitions="Auto,Auto"
+                              ColumnSpacing="10">
+                            <!-- Contact Number -->
+                            <Label Grid.Row="0" Grid.Column="0"
+                                   Text="{Binding EncryptedContactNumber}"
+                                   FontSize="16"
+                                   FontAttributes="Bold"
+                                   TextColor="#5B2A86" />
+
+                            <!-- Timestamp -->
+                            <Label Grid.Row="1" Grid.Column="0"
+                                   Text="{Binding Timestamp, StringFormat='{0:yyyy-MM-dd HH:mm:ss}'}"
+                                   FontSize="12"
+                                   TextColor="#999999" />
+
+                            <!-- Points Changed (centered in 2 rows) -->
+                            <Label Grid.RowSpan="2" Grid.Column="1"
+                                   Text="{Binding PointsChanged}"
+                                   FontSize="16"
+                                   FontAttributes="Bold"
+                                   TextColor="#333333"
+                                   VerticalOptions="Center"
+                                   HorizontalOptions="End"/>
+                        </Grid>
+                    </Border>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+        </CollectionView>
+
+        <!-- Total Summary -->
+        <Grid Grid.Row="3"
+              BackgroundColor="#FFE4E1"
+              Padding="10"
+              ColumnDefinitions="3*,*"
+              ColumnSpacing="10">
+            <Label Text="Total"
+                   FontSize="21"
+                   FontAttributes="Bold"
+                   TextColor="#8B008B"
+                   VerticalOptions="Center" />
+            <Label Grid.Column="1" Text="{Binding TotalPointsSummary}"
+                   FontSize="21"
+                   FontAttributes="Bold"
+                   TextColor="#5B2A86"
+                   VerticalOptions="Center"
+                   HorizontalTextAlignment="End"/>
+        </Grid>
+    </Grid>
+</ContentPage>

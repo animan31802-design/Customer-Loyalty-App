@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="PointUpdate.Views.MigrationPage"
+             xmlns:local="clr-namespace:PointUpdate.ViewModels"
+             Title="System Upgrade">
+    <ContentPage.BindingContext>
+        <local:UpgradeViewModel />
+    </ContentPage.BindingContext>
+
+    <ContentPage.Resources>
+        <ResourceDictionary>
+            <local:InverseBooleanConverter x:Key="InverseBooleanConverter" />
+        </ResourceDictionary>
+    </ContentPage.Resources>
+
+    <ContentPage.Background>
+        <!-- Soft gradient background -->
+        <LinearGradientBrush EndPoint="1,1">
+            <GradientStop Color="#FFE3E9" Offset="0.0" />
+            <GradientStop Color="#FCE4EC" Offset="1.0" />
+        </LinearGradientBrush>
+    </ContentPage.Background>
+
+    <VerticalStackLayout Padding="30" Spacing="20" VerticalOptions="Center">
+
+        <Label Text="✨ Welcome to the Beauty Hub Upgrade ✨"
+               FontSize="20"
+               HorizontalOptions="Center"
+               TextColor="#AD1457"
+               FontAttributes="Bold" />
+
+        <Label Text="Click the button below to enhance your beauty parlor system with the latest improvements."
+               FontSize="14"
+               TextColor="#6A1B9A"
+               HorizontalTextAlignment="Center"
+               Margin="0,0,0,10" />
+
+        <ActivityIndicator IsRunning="{Binding IsBusy}" 
+                           IsVisible="{Binding IsBusy}" 
+                           Color="#D81B60"
+                           HorizontalOptions="Center" 
+                           WidthRequest="50"
+                           HeightRequest="50" />
+
+        <Button Text="Upgrade to Glow ✨"
+                IsEnabled="{Binding IsBusy, Converter={StaticResource InverseBooleanConverter}}"
+                Command="{Binding UpgradeCommand}"
+                BackgroundColor="#F06292"
+                TextColor="White"
+                FontAttributes="Bold"
+                CornerRadius="20"
+                Padding="15,10"
+                FontSize="16"
+                HorizontalOptions="Center"
+                WidthRequest="200" />
+    </VerticalStackLayout>
+</ContentPage>
